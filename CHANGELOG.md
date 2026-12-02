@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
 ### Added
 
 - A finding carries the values its message was filled with as `params`, such as `{ expected: '0.99', stated: '0.50' }`.
@@ -35,6 +37,10 @@ All notable changes to this project are documented here. The format follows
   without quotes, instead of returning it as part of the invoice.
 - The comparison of a language model's answer with the PDF keeps a service period printed as "März 2026" or
   "Mär. 2026"; month names with an umlaut were never found.
+
+### Security
+
+- fast-xml-parser 5.12.1, whose validator scans attributes without quadratic CPU time (GHSA-7cfw-w2rf-f3jc).
 
 ## [0.3.2] - 2026-11-19
 
