@@ -1,11 +1,13 @@
 name: Deploy site
 
 # Builds site/ and publishes it to Cloudflare as the Worker in site/wrangler.jsonc, served at https://pdf-to-einvoice.app.
-# Started by hand only (Actions → Deploy site → Run workflow, on main): a merge does not change the live site.
+# Started by the "Release" workflow once npm has the new version, or by hand (Actions → Deploy site → Run workflow, on
+# main): a merge does not change the live site.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template, limited to the account and
 # the pdf-to-einvoice.app zone) and CLOUDFLARE_ACCOUNT_ID.
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
