@@ -689,6 +689,7 @@ export const STRINGS: Record<string, Entry> = {
   'ask.3': { de: 'Verlässt meine Rechnung den Browser?', en: 'Does my invoice leave the browser?' },
   'ask.4': { de: 'Ist das eine Steuer- oder Rechtsberatung?', en: 'Is this tax or legal advice?' },
   'ask.5': { de: 'Wird jede Rechnung erkannt?', en: 'Is every invoice recognised?' },
+  'ask.6': { de: 'Ab wann muss ich E-Rechnungen ausstellen?', en: 'When do I have to issue e-invoices?' },
   'limits.1': {
     de: 'Nur wer die Rechnung ausstellt, kann daraus eine E-Rechnung machen. Eine erhaltene PDF-Rechnung wird durch Umwandeln nicht zur E-Rechnung.',
     en: 'Only the issuer can turn an invoice into an e-invoice. A PDF you received does not become an e-invoice by converting it.',
@@ -708,6 +709,11 @@ export const STRINGS: Record<string, Entry> = {
   'limits.5': {
     de: 'Die automatische Erkennung liest noch nicht aus jeder Rechnung alles, und sie kann sich irren. Wir arbeiten daran, dass Rechnungen jeder Art erkannt werden. Was fehlt, zeigt das Formular; ob ein erkannter Wert stimmt, prüfen Sie bitte selbst.',
     en: 'Automatic reading does not get everything from every invoice yet, and it can be wrong. We are working on reading invoices of every kind. The form shows what is missing; please check every value it read.',
+  },
+  // The obligation as the BMF explains it (FAQ on the e-invoice); the exceptions are examples, not a full list.
+  'limits.6': {
+    de: 'Rechnungen zwischen Unternehmen in Deutschland müssen für Leistungen ab dem 1. Januar 2027 E-Rechnungen sein, wenn Ihr Gesamtumsatz im Vorjahr über 800.000 € lag, sonst ab dem 1. Januar 2028. Ausnahmen gelten etwa für Kleinbetragsrechnungen bis 250 € und für Kleinunternehmer. Seit dem 1. Januar 2025 muss jedes Unternehmen E-Rechnungen empfangen können.',
+    en: 'Invoices between businesses in Germany have to be e-invoices for supplies from 1 January 2027 if your total turnover in the previous year was over €800,000, otherwise from 1 January 2028. There are exceptions, for example for invoices of up to €250 in total and for small businesses without VAT (§ 19 UStG). Since 1 January 2025, every business has had to be able to receive e-invoices.',
   },
 
   'dev.title': { de: 'Für Entwickler und KI-Assistenten', en: 'For developers and AI assistants' },

@@ -59,6 +59,18 @@ describe('German texts', () => {
   });
 });
 
+describe('Page texts', () => {
+  it('has a German and an English text for every text of the start page', async () => {
+    vi.stubGlobal('location', new URL('https://pdf-to-einvoice.app/'));
+    const { STRINGS } = await import('../../site/shared/i18n.js');
+    const html = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
+    const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((match) => match[1]!);
+    expect(keys.length).toBeGreaterThan(50);
+    expect(keys.filter((key) => !STRINGS[key]?.de || !STRINGS[key]?.en)).toEqual([]);
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('Footer', () => {
   it('is the same on every page and leaves the site only for the source', () => {
     const [home, ...others] = ['index.html', 'privacy.html', 'legal-notice.html'].map((page) => {
