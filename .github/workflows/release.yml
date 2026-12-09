@@ -1,7 +1,8 @@
 name: Release
 
 # Started by hand only (Actions → Release → Run workflow, on main): publishing to npm cannot be undone. It publishes
-# the version in package.json and then creates its tag and the GitHub release from its changelog section.
+# the version in package.json and then creates its tag and the GitHub release from its changelog section, lists it in
+# the MCP Registry and deploys the website.
 # npm trusts this workflow directly (trusted publishing over OIDC), so no token is stored: the package's settings on
 # npmjs.com must name repository smart-byte/pdf-to-einvoice and workflow file release.yml.
 on:
@@ -62,3 +63,11 @@ jobs:
       contents: read
       id-token: write
     uses: ./.github/workflows/mcp-registry.yml
+
+  # The website is built from the commit that was released, so that it shows what npm has.
+  site:
+    needs: publish
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-site.yml
+    secrets: inherit
